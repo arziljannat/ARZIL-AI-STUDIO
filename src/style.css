@@ -63,3 +63,8 @@
 .engine-status.checking .engine-status-dot{background:#e6b45c}
 .engine-footnote{margin:10px 0 0;color:#718198;font-size:9px;line-height:1.6}
 @media(max-width:700px){.engine-grid{grid-template-columns:1fr}.engine-connect-row{flex-direction:column}.engine-connect-row .primary-btn{justify-content:center}}
+
+
+/* Scene AI prompt pack export */
+.engine-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.engine-actions>span{font-size:9px;color:#8796a9}
