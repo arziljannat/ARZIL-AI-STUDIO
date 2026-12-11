@@ -59,6 +59,48 @@ function App() {
   const [characterLock, setCharacterLock] = useState(() => localStorage.getItem('arzil-character-lock') || 'Young brave warrior boy in dark leather armor; giant black dragon with subtle glowing blue eyes, large realistic wings and consistent scale details.')
   const [storyWorld, setStoryWorld] = useState(() => localStorage.getItem('arzil-story-world') || 'Medieval fantasy mountain kingdom, ancient stone courtyards, waterfalls, misty forests and a distant volcanic horizon.')
   const [showContinuity, setShowContinuity] = useState(true)
+  const [engineUrl, setEngineUrl] = useState(() => localStorage.getItem('arzil-comfy-url') || '')
+  const [engineStatus, setEngineStatus] = useState('not-connected')
+  const [engineMessage, setEngineMessage] = useState('Wan 2.2 ke liye ComfyUI-compatible remote GPU endpoint darkaar hai. Abhi koi engine connected nahi.')
+  const [checkingEngine, setCheckingEngine] = useState(false)
+
+  async function testEngine() {
+    const value = engineUrl.trim().replace(/\/$/, '')
+    if (!value) {
+      setEngineStatus('not-connected')
+      setEngineMessage('Pehle remote ComfyUI server ka URL enter karo. Phone ya browser khud Wan 2.2 run nahi karega.')
+      return
+    }
+    let parsed
+    try { parsed = new URL(value) } catch {
+      setEngineStatus('error')
+      setEngineMessage('URL sahi nahi lag raha. Example: https://your-gpu-server.example')
+      return
+    }
+    if (!['http:', 'https:'].includes(parsed.protocol)) {
+      setEngineStatus('error')
+      setEngineMessage('Sirf http ya https endpoint use karo.')
+      return
+    }
+    setCheckingEngine(true)
+    setEngineStatus('checking')
+    setEngineMessage('ComfyUI server ka /system_stats endpoint check ho raha hai...')
+    try {
+      const response = await fetch(value + '/system_stats', { method: 'GET', signal: AbortSignal.timeout(8000) })
+      if (!response.ok) throw new Error('HTTP ' + response.status)
+      const data = await response.json()
+      if (!data || typeof data !== 'object') throw new Error('Invalid response')
+      localStorage.setItem('arzil-comfy-url', value)
+      setEngineUrl(value)
+      setEngineStatus('connected')
+      setEngineMessage('ComfyUI endpoint reachable hai. Yeh sirf connection test hai; Wan 2.2 workflow/model abhi configure karna baqi hai.')
+    } catch (error) {
+      setEngineStatus('error')
+      setEngineMessage('Connection nahi hui. Server online, /system_stats access aur CORS allow hona zaroori hai. ' + (error?.message || 'Network error'))
+    } finally {
+      setCheckingEngine(false)
+    }
+  }
 
   useEffect(() => { localStorage.setItem('arzil-prompt', prompt) }, [prompt])
   useEffect(() => { localStorage.setItem('arzil-scenes', JSON.stringify(scenes)) }, [scenes])
@@ -135,6 +177,17 @@ function App() {
           </div>
           <div className="panel pipeline-panel"><div className="panel-heading"><div><span className="step">05</span><div><h2>Movie pipeline</h2><p>Production stages and connection status.</p></div></div></div><div className="pipeline-item"><Image size={17}/><div><strong>Visual generation</strong><span>AI model not connected</span></div><i className="pending">Pending</i></div><div className="pipeline-item"><AudioLines size={17}/><div><strong>Voice & music</strong><span>Audio engine planned</span></div><i className="pending">Pending</i></div><div className="pipeline-item"><Film size={17}/><div><strong>Video assembly</strong><span>MP4 export engine planned</span></div><i className="pending">Pending</i></div></div>
         </div>
+      </section>
+      <section className="panel engine-panel">
+        <div className="panel-heading"><div><span className="step">06</span><div><h2>AI Engine Manager</h2><p>Remote GPU ko connect karke image aur video generation ke liye tayyar karein.</p></div></div><span className="tag">ENGINE SETUP</span></div>
+        <div className="engine-grid">
+          <div className="engine-card"><Image size={19}/><strong>Image engine</strong><span>ComfyUI workflow se scene images banengi.</span><small>Not configured</small></div>
+          <div className="engine-card"><Film size={19}/><strong>Video engine</strong><span>Wan 2.2 workflow remote GPU par chalega.</span><small>Not configured</small></div>
+        </div>
+        <label>REMOTE COMFYUI SERVER URL</label>
+        <div className="engine-connect-row"><input value={engineUrl} onChange={e => { setEngineUrl(e.target.value); if(engineStatus !== 'not-connected') setEngineStatus('not-connected') }} placeholder="https://your-gpu-server.example"/><button className="primary-btn" onClick={testEngine} disabled={checkingEngine}>{checkingEngine ? 'Checking...' : 'Test connection'}</button></div>
+        <div className={`engine-status ${engineStatus}`}><span className="engine-status-dot"/>{engineMessage}</div>
+        <p className="engine-footnote">Note: Abhi software sirf endpoint test karta hai. Actual image/video generation ke liye compatible GPU server, ComfyUI workflows aur Wan 2.2 model files chahiye. Koi paid service ya GPU automatically start nahi hota. Apna private API token is public browser field mein mat dalna.</p>
       </section>
       <MovieEditor scenes={scenes} />
       <div className="notice"><span>✦</span>{notice}</div>
