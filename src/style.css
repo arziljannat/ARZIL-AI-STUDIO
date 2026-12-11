@@ -43,3 +43,23 @@
 .movie-actions>span{font-size:9px;color:#8493a6}
 .movie-notice{margin-top:12px;padding:10px 12px;background:#111e2a;border:1px solid #29394b;border-radius:8px;color:#9eafc2;font-size:10px;line-height:1.5}
 @media(max-width:700px){.media-scene{gap:6px;padding:8px}.media-scene-details span{max-width:115px}.upload-media-btn{font-size:0;padding:8px}.upload-media-btn svg{width:15px;height:15px}.remove-media-btn{padding:7px}.movie-format{font-size:8px}}
+
+/* Remote AI Engine Manager */
+.engine-panel{margin-top:18px}
+.engine-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.engine-card{display:grid;grid-template-columns:22px 1fr;column-gap:8px;align-items:center;padding:13px;background:#0c141e;border:1px solid #29394b;border-radius:8px}
+.engine-card svg{grid-row:span 3;color:#e6b45c}
+.engine-card strong{font-size:11px;color:#e4ebf3}
+.engine-card span{font-size:9px;color:#8796a9;margin-top:4px}
+.engine-card small{font-size:8px;color:#d9b36d;margin-top:7px}
+.engine-panel>label{display:block;margin:12px 0 7px}
+.engine-connect-row{display:flex;gap:9px}
+.engine-connect-row input{flex:1;min-width:0}
+.engine-connect-row .primary-btn{white-space:nowrap}
+.engine-status{display:flex;align-items:flex-start;gap:9px;margin-top:12px;padding:11px 12px;background:#111e2a;border:1px solid #29394b;border-radius:8px;color:#a9b8c9;font-size:10px;line-height:1.55}
+.engine-status-dot{width:8px;height:8px;flex:none;margin-top:3px;border-radius:50%;background:#8493a6}
+.engine-status.connected .engine-status-dot{background:#4bc58a}
+.engine-status.error .engine-status-dot{background:#e18d91}
+.engine-status.checking .engine-status-dot{background:#e6b45c}
+.engine-footnote{margin:10px 0 0;color:#718198;font-size:9px;line-height:1.6}
+@media(max-width:700px){.engine-grid{grid-template-columns:1fr}.engine-connect-row{flex-direction:column}.engine-connect-row .primary-btn{justify-content:center}}
