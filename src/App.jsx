@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import MovieEditor from './MovieEditor'
 import { Clapperboard, Film, FolderOpen, Plus, Trash2, Download, WandSparkles, Clock3, Image, AudioLines, Menu, Camera, Sun, UserRound, ShieldCheck } from 'lucide-react'
 
 const starterPrompt = 'A young brave warrior boy prepares his giant black dragon for an epic training session in a breathtaking medieval fantasy world. The boy wears dark leather armor and slowly approaches his dragon, gently touches its head, and puts a powerful custom-designed saddle on its back. The dragon spreads its enormous wings, breathes fire into the sky, and roars majestically. The boy climbs onto the dragon and begins training it to fly through giant mountains, waterfalls, and mysterious forests. Show the dragon learning to follow the boy’s commands, performing powerful aerial turns and breathing fire at distant targets. Cinematic Hollywood fantasy visuals, ultra-realistic 3D animation, incredible dragon details, realistic fire and smoke, dramatic lighting, epic camera movements, beautiful environment, emotional friendship between the boy and dragon, 4K cinematic quality, consistent characters throughout the video.'
@@ -135,6 +136,7 @@ function App() {
           <div className="panel pipeline-panel"><div className="panel-heading"><div><span className="step">05</span><div><h2>Movie pipeline</h2><p>Production stages and connection status.</p></div></div></div><div className="pipeline-item"><Image size={17}/><div><strong>Visual generation</strong><span>AI model not connected</span></div><i className="pending">Pending</i></div><div className="pipeline-item"><AudioLines size={17}/><div><strong>Voice & music</strong><span>Audio engine planned</span></div><i className="pending">Pending</i></div><div className="pipeline-item"><Film size={17}/><div><strong>Video assembly</strong><span>MP4 export engine planned</span></div><i className="pending">Pending</i></div></div>
         </div>
       </section>
+      <MovieEditor scenes={scenes} />
       <div className="notice"><span>✦</span>{notice}</div>
       <footer>ARZIL AI STUDIO <span>•</span> Built for stories without subscriptions.</footer>
     </main>
