@@ -68,3 +68,26 @@
 /* Scene AI prompt pack export */
 .engine-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
 .engine-actions>span{font-size:9px;color:#8796a9}
+
+
+/* Wan 2.2 ComfyUI video generator */
+.wan-panel{margin-top:18px}
+.wan-warning{display:flex;align-items:flex-start;gap:9px;padding:11px 12px;margin-bottom:15px;border:1px solid #57452b;background:#211b12;border-radius:8px;color:#d8bd83;font-size:10px;line-height:1.55}
+.wan-warning svg{flex:none}
+.wan-upload{display:flex!important;align-items:center;gap:9px;width:100%;margin:7px 0 10px;padding:12px;background:#0b121c;border:1px dashed #526178;border-radius:8px;color:#dce5ef;font-size:10px;letter-spacing:0;cursor:pointer}
+.wan-upload input{display:none}
+.wan-loaded{font-size:9px;color:#75d6a3;margin:5px 0 12px}
+.wan-config-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.wan-config-grid label{display:block;margin:9px 0 6px}
+.wan-panel>label:not(.wan-upload){display:block;margin:12px 0 7px}
+.wan-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.wan-actions>span{font-size:9px;color:#8796a9}
+.wan-indeterminate{width:35%!important;animation:wan-progress 1.5s ease-in-out infinite}
+@keyframes wan-progress{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+.wan-result{margin-top:14px;padding:10px;background:#0b121c;border:1px solid #2a394c;border-radius:8px}
+.wan-result video{display:block;width:100%;max-height:480px;background:#05080d;border-radius:6px}
+.wan-result .preview-title button{display:flex;align-items:center;gap:6px}
+.wan-status{line-height:1.55}
+.wan-status.complete{border-color:#285b43;color:#a4d9bb}
+.wan-status.error{border-color:#624047;color:#e6a4a8}
+@media(max-width:700px){.wan-config-grid{grid-template-columns:1fr}.wan-actions .primary-btn{width:100%;justify-content:center}.wan-result video{max-height:280px}}
