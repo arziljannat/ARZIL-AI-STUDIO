@@ -31,6 +31,7 @@ export default function WanVideoGenerator({ scenes, engineUrl }) {
   const [message, setMessage] = useState('ComfyUI API workflow import karo. Wan 2.2 ke liye workflow aapke GPU server par configured hona chahiye.')
   const [videoUrl, setVideoUrl] = useState('')
   const [videoName, setVideoName] = useState('')
+  const [outputKind, setOutputKind] = useState('videos')
   const [busy, setBusy] = useState(false)
 
   const scene = useMemo(() => scenes.find(item => String(item.id) === String(selectedScene)) || scenes[0], [scenes, selectedScene])
@@ -70,6 +71,7 @@ export default function WanVideoGenerator({ scenes, engineUrl }) {
     if (!workflow) { setStatus('error'); setMessage('Pehle ComfyUI API workflow JSON import karo.'); return }
     if (!scene) { setStatus('error'); setMessage('Storyboard mein koi scene available nahi.'); return }
     if (!positiveNode) { setStatus('error'); setMessage('Positive prompt node ID enter karo.'); return }
+    if (referenceImage && !imageNode) { setStatus('error'); setMessage('Image-to-video ke liye workflow ka image input node ID bhi enter karo.'); return }
 
     setBusy(true)
     setStatus('queued')
@@ -126,6 +128,7 @@ export default function WanVideoGenerator({ scenes, engineUrl }) {
       const params = new URLSearchParams({ filename: result.filename, subfolder: result.subfolder || '', type: result.type || 'output' })
       setVideoUrl(baseUrl + '/view?' + params.toString())
       setVideoName(result.filename)
+      setOutputKind(result.kind)
       setStatus('complete')
       setMessage(video ? 'Video generation complete. Preview aur download available hai.' : 'Workflow ne image output diya, video nahi. Wan video workflow mein video output node required hai.')
     } catch (error) {
@@ -173,7 +176,7 @@ export default function WanVideoGenerator({ scenes, engineUrl }) {
     <label className="wan-upload"><Upload size={15}/> {referenceImage ? referenceImage.name : 'Optional: choose starting image for image-to-video'}<input type="file" accept="image/*" onChange={e => setReferenceImage(e.target.files?.[0] || null)}/></label>
     <div className="wan-actions"><button className="primary-btn" onClick={generateVideo} disabled={busy || !workflow}><Play size={15}/>{busy ? 'Generating video...' : 'Generate selected scene video'}</button><span>{scene ? scene.duration + ' seconds planned' : 'No scene selected'}</span></div>
     {busy && <div className="render-progress"><div><span><LoaderCircle size={13}/> Wan 2.2 processing</span><strong>Running</strong></div><div className="progress-track"><i className="wan-indeterminate"/></div></div>}
-    {videoUrl && <div className="wan-result"><div className="preview-title"><strong>{videoName}</strong><button onClick={downloadResult}><Download size={14}/> Download</button></div><video src={videoUrl} controls playsInline/></div>}
+    {videoUrl && <div className="wan-result"><div className="preview-title"><strong>{videoName}</strong><button onClick={downloadResult}><Download size={14}/> Download</button></div>{outputKind === 'images' ? <img src={videoUrl} alt="ComfyUI workflow output"/> : <video src={videoUrl} controls playsInline/>}</div>}
     <div className={'movie-notice wan-status ' + status}>{message}</div>
   </section>
 }
