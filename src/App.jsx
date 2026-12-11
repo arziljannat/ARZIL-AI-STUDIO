@@ -133,6 +133,50 @@ function App() {
     setActive(generated[0].id)
     setNotice(`Smart storyboard created: ${generated.length} story beats with camera, lighting and continuity direction. Review each scene.`)
   }
+  function buildScenePromptPack() {
+    return {
+      app: 'ARZIL AI STUDIO',
+      format_version: 1,
+      project: projectName,
+      story_prompt: prompt,
+      character_lock: characterLock,
+      world_lock: storyWorld,
+      generation_note: 'Prompts only. This file does not generate images until a compatible ComfyUI workflow and model are connected.',
+      scenes: scenes.map((scene, index) => ({
+        scene_number: index + 1,
+        title: scene.title,
+        duration_seconds: Number(scene.duration) || 8,
+        positive_prompt: [
+          scene.prompt,
+          scene.action,
+          characterLock,
+          storyWorld,
+          scene.camera,
+          scene.lighting,
+          scene.continuity || characterLock,
+          'cinematic composition, highly detailed, coherent anatomy, consistent character design, professional film still'
+        ].filter(Boolean).join(', '),
+        negative_prompt: 'different character, changed face, changed clothes, inconsistent costume, duplicate person, extra limbs, malformed hands, deformed anatomy, blurry, low resolution, text, watermark, logo',
+        camera: scene.camera || '',
+        lighting: scene.lighting || '',
+        continuity: scene.continuity || characterLock
+      }))
+    }
+  }
+
+  function exportPromptPack() {
+    if (!scenes.length) return setNotice('Pehle storyboard mein scenes banao.')
+    const pack = buildScenePromptPack()
+    const blob = new Blob([JSON.stringify(pack, null, 2)], { type: 'application/json;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'arzil-ai-scene-prompt-pack.json'
+    a.click()
+    URL.revokeObjectURL(url)
+    setNotice(`AI prompt pack exported: ${pack.scenes.length} scene prompts with character and world consistency directions. This is a prompt package, not generated images.`)
+  }
+
   function exportPlan() {
     const data = [
       `ARZIL AI STUDIO — ${projectName}`, `Planned duration: ${total} seconds`, '',
@@ -187,6 +231,7 @@ function App() {
         <label>REMOTE COMFYUI SERVER URL</label>
         <div className="engine-connect-row"><input value={engineUrl} onChange={e => { setEngineUrl(e.target.value); if(engineStatus !== 'not-connected') setEngineStatus('not-connected') }} placeholder="https://your-gpu-server.example"/><button className="primary-btn" onClick={testEngine} disabled={checkingEngine}>{checkingEngine ? 'Checking...' : 'Test connection'}</button></div>
         <div className={`engine-status ${engineStatus}`}><span className="engine-status-dot"/>{engineMessage}</div>
+        <div className="engine-actions"><button className="primary-btn" onClick={exportPromptPack}><Download size={16}/> Export all scene AI prompts</button><span>{scenes.length} scene prompts · JSON format</span></div>
         <p className="engine-footnote">Note: Abhi software sirf endpoint test karta hai. Actual image/video generation ke liye compatible GPU server, ComfyUI workflows aur Wan 2.2 model files chahiye. Koi paid service ya GPU automatically start nahi hota. Apna private API token is public browser field mein mat dalna.</p>
       </section>
       <MovieEditor scenes={scenes} />
