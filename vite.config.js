@@ -3,5 +3,6 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/ARZIL-AI-STUDIO/',
+  // GitHub Pages needs the repository path; Vercel serves from the domain root.
+  base: process.env.GITHUB_ACTIONS ? '/ARZIL-AI-STUDIO/' : '/',
 })
