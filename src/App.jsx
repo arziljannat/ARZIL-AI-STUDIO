@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import MovieEditor from './MovieEditor'
+import WanVideoGenerator from './WanVideoGenerator'
 import { Clapperboard, Film, FolderOpen, Plus, Trash2, Download, WandSparkles, Clock3, Image, AudioLines, Menu, Camera, Sun, UserRound, ShieldCheck } from 'lucide-react'
 
 const starterPrompt = 'A young brave warrior boy prepares his giant black dragon for an epic training session in a breathtaking medieval fantasy world. The boy wears dark leather armor and slowly approaches his dragon, gently touches its head, and puts a powerful custom-designed saddle on its back. The dragon spreads its enormous wings, breathes fire into the sky, and roars majestically. The boy climbs onto the dragon and begins training it to fly through giant mountains, waterfalls, and mysterious forests. Show the dragon learning to follow the boy’s commands, performing powerful aerial turns and breathing fire at distant targets. Cinematic Hollywood fantasy visuals, ultra-realistic 3D animation, incredible dragon details, realistic fire and smoke, dramatic lighting, epic camera movements, beautiful environment, emotional friendship between the boy and dragon, 4K cinematic quality, consistent characters throughout the video.'
@@ -234,6 +235,7 @@ function App() {
         <div className="engine-actions"><button className="primary-btn" onClick={exportPromptPack}><Download size={16}/> Export all scene AI prompts</button><span>{scenes.length} scene prompts · JSON format</span></div>
         <p className="engine-footnote">Note: Abhi software sirf endpoint test karta hai. Actual image/video generation ke liye compatible GPU server, ComfyUI workflows aur Wan 2.2 model files chahiye. Koi paid service ya GPU automatically start nahi hota. Apna private API token is public browser field mein mat dalna.</p>
       </section>
+      <WanVideoGenerator scenes={scenes} engineUrl={engineUrl} />
       <MovieEditor scenes={scenes} />
       <div className="notice"><span>✦</span>{notice}</div>
       <footer>ARZIL AI STUDIO <span>•</span> Built for stories without subscriptions.</footer>
